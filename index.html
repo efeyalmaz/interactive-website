@@ -1088,7 +1088,7 @@
         singAlert: 'SINGULARITY COLLAPSE: det(A) ≈ 0 — Dimension lost!',
         shapesLbl: 'Sample Shapes', clearBtn: 'Clear', morphLbl: 'Morph Timeline', advDrawer: 'Advanced Controls & Math',
         cvLbl: '3×3 Convolution Kernel', cvMatDrawer: 'Active 3×3 Kernel Matrix',
-        tipBasis: 'Basis vectors î, ĵ, k̂ define the coordinate grid. A matrix\'s columns show exactly where those basis vectors land after transforming space.',
+        tipBasis: "Basis vectors î, ĵ, k̂ define the coordinate grid. A matrix's columns show exactly where those basis vectors land after transforming space.",
         tipDet: 'Determinant measures area/volume scaling. Negative flips space inside-out; zero collapses a dimension irreversibly!',
         tipEigen: 'Eigenvectors stay on their own line during transformation (A·v = λ·v). Real eigenvalues appear as golden laser beams.',
         tipConv: 'A 3×3 matrix slides over every pixel, multiplying neighbor brightnesses to blur, sharpen, or detect edges.',
@@ -1105,7 +1105,7 @@
         promptTxt: 'The night sky was filled with', genNext: 'Generate Next Word',
         ch4Title: 'Matrix Breaker', ch4Sub: 'Drag the glowing î and ĵ handles directly on the grid to lock your cyan polygon onto the golden holographic target (≥94%).',
         hintBtn: 'Hint', alignMatch: 'Precision Lock', fineTune: 'Fine-Tune Sliders',
-        ch5Title: 'Browser-Verified Math', ch5Sub: 'Six live numerical sanity checks executed directly in your browser\'s JavaScript engine.',
+        ch5Title: 'Browser-Verified Math', ch5Sub: "Six live numerical sanity checks executed directly in your browser's JavaScript engine.",
         rerunTests: '↻ Re-run Tests', thTest: 'Check', thExp: 'Expected', thMeas: 'Measured', thStat: 'Status',
         quizHead: 'Diagnostic Arena', quizSub: '6 adaptive questions with instant explanations and a targeted retry mode.',
         repTag: 'Diagnostic Report', retryWrong: 'Retry Wrong Answers Only', newQuiz: 'New Full Challenge',
@@ -1160,7 +1160,7 @@
           { q: '3×3 Sobel konvolüsyon matrisi görüntüde temel olarak neyi algılar?', opts: ['Ses perdesini', 'Keskin parlaklık kenarlarını / gradyanları', 'Dosya boyutunu', 'Renk tonunu'], ans: 1, exp: 'Sobel kernelleri uzamsal türevleri yakınsayarak kenarları bulur.' },
           { q: 'RK4 Lorenz Çekicisinde Kelebek Etkisi neyi gösterir?', opts: ['Rastgele gürültüyü', 'Başlangıçtaki 0.0001 gibi minik farkların zamanla üstel büyümesini', 'Doğrusal kararlılığı', 'Sıfır hızı'], ans: 1, exp: 'Deterministik kaos başlangıç koşullarına aşırı hassasiyet gösterir.' },
           { q: 'Sinir ağları neden $\\tanh$ veya ReLU gibi doğrusal olmayan aktivasyonlar kullanır?', opts: ['Matematiği yavaşlatmak için', 'Katmanların eğrisel karar sınırları öğrenebilmesi için', 'Ağırlıkları silmek için', 'Metin sıralamak için'], ans: 1, exp: 'Doğrusal olmayanlık olmadan üst üste matris çarpımları tek bir doğrusal dönüşüme çöker.' },
-          { q: 'LLM Sıcaklığı $T$, $0.1$\'den $1.8$\'e çıkarsa ne olur?', opts: ['Her zaman 1. kelimeyi seçer', 'Softmax dağılımı düzleşir, yaratıcılık ve çeşitlilik artar', 'Üretimi durdurur', 'İkili çıktı verir'], ans: 1, exp: 'Yüksek sıcaklık Softmax dağılımını düzleştirerek nadir kelimelerin şansını artırır.' }
+          { q: "LLM Sıcaklığı $T$, $0.1$'den $1.8$'e çıkarsa ne olur?", opts: ['Her zaman 1. kelimeyi seçer', 'Softmax dağılımı düzleşir, yaratıcılık ve çeşitlilik artar', 'Üretimi durdurur', 'İkili çıktı verir'], ans: 1, exp: 'Yüksek sıcaklık Softmax dağılımını düzleştirerek nadir kelimelerin şansını artırır.' }
         ]
       },
       pl: {
@@ -2277,15 +2277,19 @@
     }
 
     window.onload = function () {
-      m1UpdateUI();
-      cvRenderOffscreen();
-      nnLoadDataset('circle');
-      updateSoftmaxUI();
-      buildAttentionUI();
-      mbLoadLevel(0);
-      runBrowserMathTests();
-      startQuiz([0,1,2,3,4,5]);
-      masterLoop();
+      try {
+        m1UpdateUI();
+        cvRenderOffscreen();
+        nnLoadDataset('circle');
+        updateSoftmaxUI();
+        buildAttentionUI();
+        mbLoadLevel(0);
+        runBrowserMathTests();
+        startQuiz([0,1,2,3,4,5]);
+        masterLoop();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
     };
   </script>
 </body>
